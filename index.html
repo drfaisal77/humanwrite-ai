@@ -192,7 +192,7 @@ function countWords() {
     "Words: " + words;
 }
 
-async function humanize() {
+ async function humanize() {
 
     const input = document.getElementById("inputText").value.trim();
     const style = document.getElementById("style").value;
@@ -205,6 +205,45 @@ async function humanize() {
         return;
     }
 
+    button.disabled = true;
+    button.innerText = "Processing...";
+    result.value = "HumanWrite AI is processing your content...";
+
+    try {
+
+        const response = await fetch("/api/humanize", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: input,
+                style: style,
+                audience: audience
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        result.value = data.output;
+
+    } catch (error) {
+
+        result.value = "";
+        alert("Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "Humanize My Content";
+
+    }
+
+}
     button.disabled = true;
     button.innerText = "Processing...";
     result.value = "HumanWrite AI is processing your content...";
