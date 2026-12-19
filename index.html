@@ -182,12 +182,56 @@ function countWords() {
     "Words: " + words;
 }
 
-function humanize() {
+async function humanize() {
 
-    alert("Our AI writing engine is not connected yet. This will be activated in the next development stage.");
+    const input = document.getElementById("inputText").value.trim();
+    const style = document.getElementById("style").value;
+    const result = document.getElementById("result");
+    const button = document.querySelector("button[onclick='humanize()']");
+
+    if (!input) {
+        alert("Please enter some content first.");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = "Processing...";
+    result.value = "HumanWrite AI is processing your content...";
+
+    try {
+
+        const response = await fetch("/api/humanize", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: input,
+                style: style
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        result.value = data.output;
+
+    } catch (error) {
+
+        result.value = "";
+        alert("Error: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "Humanize My Content";
+
+    }
 
 }
-
 function copyText() {
 
     let text = document.getElementById("result").value;
