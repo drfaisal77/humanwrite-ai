@@ -134,6 +134,16 @@ button:hover {
         <option>Persuasive</option>
         <option>Business Writing</option>
     </select>
+    <div class="form-group">
+    <label for="audience">Target Audience</label>
+
+    <select id="audience">
+        <option value="Both" selected>Both Business Owners & General Customers</option>
+        <option value="Business Owners">Business Owners</option>
+        <option value="General Customers">General Customers</option>
+    </select>
+</div>
+
 
     <h3>SEO Requirements</h3>
 
@@ -231,7 +241,7 @@ async function humanize() {
 
     }
 
-}
+}select
 function copyText() {
 
     let text = document.getElementById("result").value;
