@@ -196,6 +196,7 @@ async function humanize() {
 
     const input = document.getElementById("inputText").value.trim();
     const style = document.getElementById("style").value;
+    const audience = document.getElementById("audience").value;
     const result = document.getElementById("result");
     const button = document.querySelector("button[onclick='humanize()']");
 
@@ -216,8 +217,10 @@ async function humanize() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                text: input,
-                style: style
+    text: input,
+    style: style,
+    audience: audience
+})
             })
         });
 
