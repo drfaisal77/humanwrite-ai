@@ -182,21 +182,25 @@ button:hover {
 
 <script>
 
+ <script>
+
 function countWords() {
 
-    let text = document.getElementById("inputText").value.trim();
+    const text = document.getElementById("inputText").value.trim();
 
-    let words = text ? text.split(/\s+/).length : 0;
+    const words = text ? text.split(/\s+/).length : 0;
 
-    document.getElementById("wordCount").innerText =
-    "Words: " + words;
+    document.getElementById("wordCount").innerText = "Words: " + words;
+
 }
 
- async function humanize() {
+
+async function humanize() {
 
     const input = document.getElementById("inputText").value.trim();
     const style = document.getElementById("style").value;
     const audience = document.getElementById("audience").value;
+
     const result = document.getElementById("result");
     const button = document.querySelector("button[onclick='humanize()']");
 
@@ -212,15 +216,19 @@ function countWords() {
     try {
 
         const response = await fetch("/api/humanize", {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 text: input,
                 style: style,
                 audience: audience
             })
+
         });
 
         const data = await response.json();
@@ -244,49 +252,11 @@ function countWords() {
     }
 
 }
-    button.disabled = true;
-    button.innerText = "Processing...";
-    result.value = "HumanWrite AI is processing your content...";
 
-    try {
 
-        const response = await fetch("/api/humanize", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-    text: input,
-    style: style,
-    audience: audience
-})
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-            throw new Error(data.error || "Something went wrong.");
-        }
-
-        result.value = data.output;
-
-    } catch (error) {
-
-        result.value = "";
-        alert("Error: " + error.message);
-
-    } finally {
-
-        button.disabled = false;
-        button.innerText = "Humanize My Content";
-
-    }
-
-}select
 function copyText() {
 
-    let text = document.getElementById("result").value;
+    const text = document.getElementById("result").value;
 
     navigator.clipboard.writeText(text);
 
@@ -295,6 +265,3 @@ function copyText() {
 }
 
 </script>
-
-</body>
-</html>
