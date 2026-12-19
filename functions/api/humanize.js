@@ -55,10 +55,19 @@ Follow these rules:
       }
     );
 
-    return Response.json({
-      success: true,
-      output: result.response
-    });
+ const generatedText =
+  result?.choices?.[0]?.message?.content ||
+  result?.response ||
+  "";
+
+if (!generatedText) {
+  throw new Error("The AI model returned an empty response.");
+}
+
+return Response.json({
+  success: true,
+  output: generatedText
+});
 
   } catch (error) {
     return Response.json(
